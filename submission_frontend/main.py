@@ -63,7 +63,7 @@ class ActionPayload(BaseModel):
 
 @app.get("/", response_class=HTMLResponse)
 async def get_dashboard(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 @app.get("/api/pending")
 async def get_pending():
